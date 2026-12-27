@@ -116,7 +116,7 @@ label {
     margin-block: 0.75rem 0.25rem;
 }
 
-input, textarea {
+input:not([type="checkbox"]), textarea, select {
     display: block;
     width: 100%;
     padding: 0.6rem;
@@ -128,6 +128,17 @@ input, textarea {
 
 textarea {
     resize: vertical;
+}
+
+fieldset {
+    margin: 1rem 0 0;
+    border: 1px solid #d9e0eb;
+    border-radius: 0.35rem;
+}
+
+fieldset label {
+    margin: 0.25rem 0;
+    font-weight: 400;
 }
 
 .actions {

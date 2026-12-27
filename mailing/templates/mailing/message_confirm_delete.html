@@ -6,6 +6,7 @@
     <h1>Удаление сообщения</h1>
     <form class="panel" method="post">
         {% csrf_token %}
+        {{ form.non_field_errors }}
         <p>Удалить сообщение «{{ message.subject }}»?</p>
         <div class="actions">
             <button class="button danger-button" type="submit">Удалить</button>
