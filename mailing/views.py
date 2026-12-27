@@ -1,9 +1,9 @@
 from django.contrib import messages
-from django.db.models import QuerySet
+from django.db.models import Count, Q, QuerySet
 from django.db.models.deletion import ProtectedError
 from django.forms import Form
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -15,6 +15,22 @@ from mailing.services import MailingSendError, send_mailing
 
 RECIPIENT_FIELDS = ("email", "full_name", "comment")
 MESSAGE_FIELDS = ("subject", "body")
+
+
+def home(request: HttpRequest) -> HttpResponse:
+    now = timezone.now()
+    mailing_counts = Mailing.objects.aggregate(
+        total_mailings=Count("pk"),
+        active_mailings=Count(
+            "pk",
+            filter=Q(start_time__lte=now, end_time__gte=now, status=Mailing.Status.RUNNING),
+        ),
+    )
+    return render(
+        request,
+        "mailing/home.html",
+        {**mailing_counts, "total_recipients": Recipient.objects.count()},
+    )
 
 
 class RecipientListView(ListView):
