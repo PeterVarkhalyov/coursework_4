@@ -68,6 +68,10 @@ class Mailing(models.Model):
     def get_absolute_url(self) -> str:
         return reverse("mailing:mailing_detail", kwargs={"pk": self.pk})
 
+    @property
+    def is_running(self) -> bool:
+        return self.status == self.Status.RUNNING
+
     def clean(self) -> None:
         super().clean()
         errors = {}
@@ -101,3 +105,20 @@ class Mailing(models.Model):
                 status=self.status,
             ).update(status=new_status)
         self.status = new_status
+
+
+class MailingAttempt(models.Model):
+    class Status(models.TextChoices):
+        SUCCESS = "Успешно", "Успешно"
+        FAILURE = "Не успешно", "Не успешно"
+
+    mailing = models.ForeignKey(Mailing, on_delete=models.CASCADE, related_name="attempts", verbose_name="Рассылка")
+    recipient_email = models.EmailField("Email получателя")
+    attempted_at = models.DateTimeField("Дата и время попытки", auto_now_add=True)
+    status = models.CharField("Статус", max_length=20, choices=Status.choices)
+    error_message = models.TextField("Текст ошибки", blank=True)
+
+    class Meta:
+        ordering = ("-attempted_at", "-pk")
+        verbose_name = "Попытка отправки"
+        verbose_name_plural = "Попытки отправки"

@@ -50,6 +50,27 @@ main {
     overflow-wrap: anywhere;
 }
 
+.notifications {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.notice {
+    margin-bottom: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.35rem;
+    background: #e3f4e7;
+}
+
+.notice-warning {
+    background: #fff0cb;
+}
+
+.notice-error {
+    background: #ffe4e2;
+}
+
 h1 {
     font-size: clamp(1.6rem, 4vw, 2.25rem);
     line-height: 1.2;
