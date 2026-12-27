@@ -1,0 +1,36 @@
+{% extends "mailing/base.html" %}
+{% load tz %}
+
+{% block title %}{{ mailing }}{% endblock %}
+
+{% block content %}
+    {% get_current_timezone as current_timezone %}
+    <a href="{% url 'mailing:mailing_list' %}">Все рассылки</a>
+    <h1>{{ mailing }}</h1>
+    <div class="panel">
+        <dl>
+            <dt>Сообщение</dt>
+            <dd><a href="{{ mailing.message.get_absolute_url }}">{{ mailing.message.subject }}</a></dd>
+            <dt>Начало отправки</dt>
+            <dd>{{ mailing.start_time|date:"d.m.Y H:i:s" }} ({{ current_timezone }})</dd>
+            <dt>Окончание отправки</dt>
+            <dd>{{ mailing.end_time|date:"d.m.Y H:i:s" }} ({{ current_timezone }})</dd>
+            <dt>Статус</dt>
+            <dd>{{ mailing.get_status_display }}</dd>
+            <dt>Получатели</dt>
+            <dd>
+                <ul>
+                    {% for recipient in mailing.recipients.all %}
+                        <li><a href="{{ recipient.get_absolute_url }}">{{ recipient.full_name }} ({{ recipient.email }})</a></li>
+                    {% empty %}
+                        <li>Получателей нет.</li>
+                    {% endfor %}
+                </ul>
+            </dd>
+        </dl>
+        <div class="actions">
+            <a class="button" href="{% url 'mailing:mailing_update' mailing.pk %}">Редактировать</a>
+            <a class="danger-link" href="{% url 'mailing:mailing_delete' mailing.pk %}">Удалить</a>
+        </div>
+    </div>
+{% endblock %}

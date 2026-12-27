@@ -1,0 +1,22 @@
+{% extends "mailing/base.html" %}
+{% load tz %}
+
+{% block title %}{% if object %}Редактирование рассылки{% else %}Добавление рассылки{% endif %}{% endblock %}
+
+{% block content %}
+    {% get_current_timezone as current_timezone %}
+    <h1>{% if object %}Редактирование рассылки{% else %}Добавление рассылки{% endif %}</h1>
+    <form class="panel" method="post">
+        {% csrf_token %}
+        <p>Часовой пояс для дат и времени — {{ current_timezone }}.</p>
+        {{ form.as_div }}
+        <div class="actions">
+            <button class="button" type="submit">Сохранить</button>
+            {% if object %}
+                <a href="{{ object.get_absolute_url }}">Отмена</a>
+            {% else %}
+                <a href="{% url 'mailing:mailing_list' %}">Отмена</a>
+            {% endif %}
+        </div>
+    </form>
+{% endblock %}

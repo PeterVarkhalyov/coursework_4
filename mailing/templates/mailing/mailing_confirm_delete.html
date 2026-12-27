@@ -1,0 +1,15 @@
+{% extends "mailing/base.html" %}
+
+{% block title %}Удаление рассылки{% endblock %}
+
+{% block content %}
+    <h1>Удаление рассылки</h1>
+    <form class="panel" method="post">
+        {% csrf_token %}
+        <p>Удалить рассылку №{{ mailing.pk }} «{{ mailing.message.subject }}»?</p>
+        <div class="actions">
+            <button class="button danger-button" type="submit">Удалить</button>
+            <a href="{{ mailing.get_absolute_url }}">Отмена</a>
+        </div>
+    </form>
+{% endblock %}

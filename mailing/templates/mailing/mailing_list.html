@@ -1,0 +1,39 @@
+{% extends "mailing/base.html" %}
+{% load tz %}
+
+{% block title %}Рассылки{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <h1>Рассылки</h1>
+        <a class="button" href="{% url 'mailing:mailing_create' %}">Добавить рассылку</a>
+    </div>
+    <div class="panel">
+        {% if mailing_list %}
+            {% get_current_timezone as current_timezone %}
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Рассылка</th>
+                        <th scope="col">Период отправки ({{ current_timezone }})</th>
+                        <th scope="col">Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mailing in mailing_list %}
+                        <tr>
+                            <td><a href="{{ mailing.get_absolute_url }}">{{ mailing.message.subject }}</a></td>
+                            <td>
+                                С {{ mailing.start_time|date:"d.m.Y H:i:s" }}<br>
+                                До {{ mailing.end_time|date:"d.m.Y H:i:s" }}
+                            </td>
+                            <td>{{ mailing.get_status_display }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Рассылок пока нет.</p>
+        {% endif %}
+    </div>
+{% endblock %}
