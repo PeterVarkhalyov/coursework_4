@@ -10,7 +10,7 @@
             <dt>Email</dt>
             <dd>{{ recipient.email }}</dd>
             <dt>Комментарий</dt>
-            <dd class="recipient-comment">{{ recipient.comment|default:"—" }}</dd>
+            <dd class="multiline-text">{{ recipient.comment|default:"—" }}</dd>
         </dl>
         <div class="actions">
             <a class="button" href="{% url 'mailing:recipient_update' recipient.pk %}">Редактировать</a>

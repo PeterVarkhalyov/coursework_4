@@ -17,3 +17,19 @@ class Recipient(models.Model):
 
     def get_absolute_url(self) -> str:
         return reverse("mailing:recipient_detail", kwargs={"pk": self.pk})
+
+
+class Message(models.Model):
+    subject = models.CharField("Тема письма", max_length=255)
+    body = models.TextField("Тело письма")
+
+    class Meta:
+        ordering = ("subject", "pk")
+        verbose_name = "Сообщение"
+        verbose_name_plural = "Сообщения"
+
+    def __str__(self) -> str:
+        return self.subject
+
+    def get_absolute_url(self) -> str:
+        return reverse("mailing:message_detail", kwargs={"pk": self.pk})
