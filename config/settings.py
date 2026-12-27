@@ -135,6 +135,7 @@ DEFAULT_FROM_EMAIL = environ.get("DEFAULT_FROM_EMAIL")
 
 MAILERS: dict[str, dict[str, object]] = {"default": {"BACKEND": DEFAULT_MAILER_BACKEND}}
 if DEFAULT_MAILER_BACKEND == SMTP_MAILER_BACKEND:
+    MAILERS["default"]["BACKEND"] = "mailing.mail_backend.ResponseRecordingSMTPBackend"
     MAILERS["default"]["OPTIONS"] = {
         "host": environ.get("EMAIL_HOST"),
         "port": int(environ.get("EMAIL_PORT") or "587"),
