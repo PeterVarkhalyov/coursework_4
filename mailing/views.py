@@ -1,13 +1,17 @@
+from django.contrib import messages
 from django.db.models import QuerySet
 from django.db.models.deletion import ProtectedError
 from django.forms import Form
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.utils import timezone
+from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from mailing.forms import MailingForm
 from mailing.models import Mailing, Message, Recipient
+from mailing.services import MailingSendError, send_mailing
 
 RECIPIENT_FIELDS = ("email", "full_name", "comment")
 MESSAGE_FIELDS = ("subject", "body")
@@ -101,3 +105,16 @@ class MailingUpdateView(UpdateView):
 class MailingDeleteView(DeleteView):
     queryset = Mailing.objects.select_related("message")
     success_url = reverse_lazy("mailing:mailing_list")
+
+
+@require_POST
+def mailing_send(request: HttpRequest, pk: int) -> HttpResponse:
+    mailing = get_object_or_404(Mailing.objects.select_related("message"), pk=pk)
+    try:
+        sent, failed = send_mailing(mailing)
+    except MailingSendError as error:
+        messages.error(request, str(error))
+    else:
+        level = messages.WARNING if failed else messages.SUCCESS
+        messages.add_message(request, level, f"Отправлено писем — {sent}, ошибок — {failed}.")
+    return redirect(mailing)

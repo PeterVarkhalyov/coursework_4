@@ -19,6 +19,13 @@
         </div>
     </header>
     <main class="container">
+        {% if messages %}
+            <ul class="notifications" aria-live="polite">
+                {% for message in messages %}
+                    <li class="notice notice-{{ message.level_tag }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 </body>
