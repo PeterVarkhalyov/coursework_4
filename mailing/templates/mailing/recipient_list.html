@@ -1,0 +1,32 @@
+{% extends "mailing/base.html" %}
+
+{% block title %}Получатели рассылки{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <h1>Получатели рассылки</h1>
+        <a class="button" href="{% url 'mailing:recipient_create' %}">Добавить получателя</a>
+    </div>
+    <div class="panel">
+        {% if recipient_list %}
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Ф. И. О.</th>
+                        <th scope="col">Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for recipient in recipient_list %}
+                        <tr>
+                            <td><a href="{{ recipient.get_absolute_url }}">{{ recipient.full_name }}</a></td>
+                            <td>{{ recipient.email }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Получателей пока нет.</p>
+        {% endif %}
+    </div>
+{% endblock %}

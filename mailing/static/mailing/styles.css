@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f5f9;
+    color: #18253b;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+a {
+    color: #234f9d;
+    text-underline-offset: 0.2em;
+}
+
+.container {
+    width: min(100% - 2rem, 52rem);
+    margin-inline: auto;
+}
+
+.site-header {
+    background: #14243d;
+    padding-block: 1rem;
+}
+
+.site-header a {
+    color: #fff;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+main {
+    padding-block: 2rem;
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    line-height: 1.2;
+}
+
+.page-heading, .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.page-heading {
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.page-heading h1, .panel p {
+    margin: 0;
+}
+
+.panel {
+    background: #fff;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #d9e0eb;
+    border-radius: 0.75rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    table-layout: fixed;
+}
+
+th, td {
+    padding: 0.65rem;
+    border-bottom: 1px solid #e5e9f1;
+}
+
+dt, label {
+    font-weight: 600;
+}
+
+dd {
+    margin: 0.25rem 0 1rem;
+}
+
+.recipient-comment {
+    white-space: pre-wrap;
+}
+
+label {
+    display: block;
+    margin-block: 0.75rem 0.25rem;
+}
+
+input, textarea {
+    display: block;
+    width: 100%;
+    padding: 0.6rem;
+    color: inherit;
+    border: 1px solid #8997ab;
+    border-radius: 0.35rem;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.actions {
+    margin-top: 1.25rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.55rem 0.9rem;
+    background: #234f9d;
+    color: #fff;
+    border: 0;
+    border-radius: 0.35rem;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.danger-link, .errorlist {
+    color: #a32624;
+}
+
+.danger-button {
+    background: #a32624;
+}

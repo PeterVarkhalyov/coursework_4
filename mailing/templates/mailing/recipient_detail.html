@@ -1,0 +1,20 @@
+{% extends "mailing/base.html" %}
+
+{% block title %}{{ recipient.full_name }}{% endblock %}
+
+{% block content %}
+    <a href="{% url 'mailing:recipient_list' %}">Все получатели</a>
+    <h1>{{ recipient.full_name }}</h1>
+    <div class="panel">
+        <dl>
+            <dt>Email</dt>
+            <dd>{{ recipient.email }}</dd>
+            <dt>Комментарий</dt>
+            <dd class="recipient-comment">{{ recipient.comment|default:"—" }}</dd>
+        </dl>
+        <div class="actions">
+            <a class="button" href="{% url 'mailing:recipient_update' recipient.pk %}">Редактировать</a>
+            <a class="danger-link" href="{% url 'mailing:recipient_delete' recipient.pk %}">Удалить</a>
+        </div>
+    </div>
+{% endblock %}
