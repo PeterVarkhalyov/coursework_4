@@ -22,5 +22,5 @@ from django.views.generic import RedirectView
 urlpatterns = [
     path("", RedirectView.as_view(pattern_name="mailing:recipient_list"), name="home"),
     path("admin/", admin.site.urls),
-    path("recipients/", include("mailing.urls")),
+    path("", include("mailing.urls")),
 ]

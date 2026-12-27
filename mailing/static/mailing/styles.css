@@ -24,10 +24,25 @@ a {
     padding-block: 1rem;
 }
 
+.site-header .container, .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+}
+
+.site-header .container {
+    justify-content: space-between;
+}
+
 .site-header a {
     color: #fff;
     font-weight: 650;
     text-decoration: none;
+}
+
+.site-nav a {
+    text-decoration: underline;
 }
 
 main {
@@ -83,8 +98,17 @@ dd {
     margin: 0.25rem 0 1rem;
 }
 
-.recipient-comment {
+.multiline-text {
     white-space: pre-wrap;
+}
+
+.message-list {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+}
+
+.message-list li + li {
+    margin-top: 0.5rem;
 }
 
 label {

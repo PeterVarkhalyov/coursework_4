@@ -1,0 +1,21 @@
+{% extends "mailing/base.html" %}
+
+{% block title %}Сообщения{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <h1>Сообщения</h1>
+        <a class="button" href="{% url 'mailing:message_create' %}">Добавить сообщение</a>
+    </div>
+    <div class="panel">
+        {% if message_list %}
+            <ul class="message-list">
+                {% for message in message_list %}
+                    <li><a href="{{ message.get_absolute_url }}">{{ message.subject }}</a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Сообщений пока нет.</p>
+        {% endif %}
+    </div>
+{% endblock %}
