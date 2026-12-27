@@ -1,0 +1,21 @@
+{% extends "mailing/base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <h1>Обзор рассылок</h1>
+    <dl class="stats-grid">
+        <div class="panel">
+            <dt>Всего рассылок</dt>
+            <dd>{{ total_mailings }}</dd>
+        </div>
+        <div class="panel">
+            <dt>Активные рассылки</dt>
+            <dd>{{ active_mailings }}</dd>
+        </div>
+        <div class="panel">
+            <dt>Уникальные получатели</dt>
+            <dd>{{ total_recipients }}</dd>
+        </div>
+    </dl>
+{% endblock %}
