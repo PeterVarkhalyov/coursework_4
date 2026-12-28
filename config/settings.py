@@ -27,9 +27,9 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = environ["DJANGO_SECRET_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = environ["DJANGO_DEBUG"]
+DEBUG = environ.get("DJANGO_DEBUG", "False").strip().lower() in {"1", "true"}
 
-ALLOWED_HOSTS: list[str] = []
+ALLOWED_HOSTS = [".localhost", "127.0.0.1", "[::1]"]
 
 
 # Application definition
@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "users.apps.UsersConfig",
     "mailing.apps.MailingConfig",
 ]
 
@@ -55,6 +56,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "config.urls"
+CSRF_FAILURE_VIEW = "config.error_views.csrf_failure"
 
 TEMPLATES = [
     {
@@ -107,6 +109,11 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+AUTH_USER_MODEL = "users.User"
+LOGIN_URL = "users:login"
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "home"
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
@@ -130,6 +137,7 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 SMTP_MAILER_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+CONSOLE_MAILER_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_MAILER_BACKEND = environ.get("EMAIL_BACKEND")
 DEFAULT_FROM_EMAIL = environ.get("DEFAULT_FROM_EMAIL")
 
@@ -144,3 +152,5 @@ if DEFAULT_MAILER_BACKEND == SMTP_MAILER_BACKEND:
         "use_tls": environ.get("EMAIL_USE_TLS", "True").strip().lower() in {"true", "1"},
         "timeout": 10,
     }
+elif DEFAULT_MAILER_BACKEND == CONSOLE_MAILER_BACKEND:
+    MAILERS["default"]["BACKEND"] = "mailing.mail_backend.PlainTextConsoleEmailBackend"

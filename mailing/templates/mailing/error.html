@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} — Сервис рассылок</title>
+    <link rel="stylesheet" href="{% static 'mailing/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="{% url 'home' %}">Сервис рассылок</a>
+        </div>
+    </header>
+    <main class="container">
+        <div class="panel">
+            <p>Ошибка {{ status_code }}</p>
+            <h1>{{ title }}</h1>
+            <p>{{ description }}</p>
+            <div class="actions">
+                <a class="button" href="{% url 'home' %}">На главную</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

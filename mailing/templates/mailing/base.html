@@ -17,6 +17,18 @@
                 <a href="{% url 'mailing:message_list' %}">Сообщения</a>
                 <a href="{% url 'mailing:mailing_list' %}">Рассылки</a>
             </nav>
+            <nav class="site-nav" aria-label="Учётная запись">
+                {% if user.is_authenticated %}
+                    <span class="account-name">{{ user.get_username }}</span>
+                    <form method="post" action="{% url 'users:logout' %}">
+                        {% csrf_token %}
+                        <button class="button" type="submit">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'users:login' %}">Войти</a>
+                    <a href="{% url 'users:register' %}">Регистрация</a>
+                {% endif %}
+            </nav>
         </div>
     </header>
     <main class="container">
