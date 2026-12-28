@@ -1,0 +1,8 @@
+{% extends "users/form.html" %}
+
+{% block form_links %}
+    <button class="button" type="submit" formaction="{% url 'users:password_reset' %}" formnovalidate>
+        Забыли пароль?
+    </button>
+    <a href="{% url 'users:resend_confirmation' %}">Повторить подтверждение email</a>
+{% endblock %}

@@ -45,6 +45,11 @@ a {
     text-decoration: underline;
 }
 
+.account-name {
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+
 main {
     padding-block: 2rem;
     overflow-wrap: anywhere;

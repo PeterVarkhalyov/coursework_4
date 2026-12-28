@@ -1,0 +1,21 @@
+{% extends "mailing/base.html" %}
+
+{% block title %}Подтверждение email{% endblock %}
+
+{% block content %}
+    <h1>Подтверждение email</h1>
+    {% if validlink %}
+        <form class="panel" method="post">
+            {% csrf_token %}
+            <button class="button" type="submit">Подтвердить email</button>
+        </form>
+    {% else %}
+        <div class="panel">
+            <p>Ссылка недействительна, устарела или уже использована.</p>
+            <div class="actions">
+                <a href="{% url 'users:resend_confirmation' %}">Запросить новую ссылку</a>
+                <a href="{% url 'users:login' %}">Перейти ко входу</a>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

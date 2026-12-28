@@ -20,8 +20,15 @@ from django.urls import include, path
 
 from mailing.views import home
 
+handler400 = "config.error_views.bad_request"
+handler403 = "config.error_views.permission_denied"
+handler404 = "config.error_views.page_not_found"
+handler500 = "config.error_views.server_error"
+
 urlpatterns = [
     path("", home, name="home"),
     path("admin/", admin.site.urls),
+    path("users/", include("users.urls")),
+    path("accounts/", include("users.urls", namespace="legacy_users")),
     path("", include("mailing.urls")),
 ]
